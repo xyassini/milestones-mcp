@@ -1,0 +1,166 @@
+{
+  "manifest_version": "0.3",
+  "name": "milestones",
+  "display_name": "Milestones",
+  "version": "1.0.0",
+  "description": "Plan projects, milestones and tasks in the Milestones Mac app from Claude.",
+  "long_description": "Connects Claude to Milestones on this Mac. Claude can read your projects, milestones and tasks, find tasks by words, add and update tasks and subtasks, and archive what you're done with, asking before anything it can't undo.\n\nNeeds Milestones Pro on a Mac with the MCP server turned on in Milestones > Settings > MCP Server. Everything stays on this Mac: the extension talks only to Milestones on 127.0.0.1, with the token from that Settings pane, and starts Milestones in the background when it isn't open.",
+  "author": {
+    "name": "Milestones",
+    "url": "https://getmilestones.app"
+  },
+  "homepage": "https://getmilestones.app",
+  "support": "https://getmilestones.app",
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/milestones-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/server/milestones-mcp",
+      "args": [],
+      "env": {
+        "MILESTONES_MCP_TOKEN": "${user_config.token}",
+        "MILESTONES_MCP_PORT": "${user_config.port}"
+      }
+    }
+  },
+  "user_config": {
+    "token": {
+      "type": "string",
+      "title": "Milestones token",
+      "description": "In Milestones, open Settings > MCP Server, choose Claude Desktop and copy the token.",
+      "sensitive": true,
+      "required": true
+    },
+    "port": {
+      "type": "number",
+      "title": "Port",
+      "description": "Leave at 0: the extension finds Milestones by itself.",
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "add_subtasks",
+      "description": "Add subtasks (checklist steps) to the end of a task's list, in order."
+    },
+    {
+      "name": "archive_milestone",
+      "description": "Archive a milestone: it leaves its project's list with its tasks, which are kept and come back with unarchive_milestone."
+    },
+    {
+      "name": "archive_project",
+      "description": "Archive a project: it leaves the sidebar with its milestones and tasks, which are kept and come back with unarchive_project."
+    },
+    {
+      "name": "complete_task",
+      "description": "Mark a task as done."
+    },
+    {
+      "name": "create_milestone",
+      "description": "Create a new milestone in a project."
+    },
+    {
+      "name": "create_project",
+      "description": "Create a new project or list."
+    },
+    {
+      "name": "create_task",
+      "description": "Create a new task."
+    },
+    {
+      "name": "delete_subtask",
+      "description": "Delete a subtask."
+    },
+    {
+      "name": "delete_task",
+      "description": "Delete a task for good, with its subtasks and attachments, on every device the person syncs."
+    },
+    {
+      "name": "get_task",
+      "description": "Everything about one task: title, notes, status, priority, dates, repeat rule, tags, its project or milestone, subtasks and attachment count."
+    },
+    {
+      "name": "list_filters",
+      "description": "List the user's custom lists, in the sidebar's order."
+    },
+    {
+      "name": "list_milestones",
+      "description": "List milestones, optionally filtered by project."
+    },
+    {
+      "name": "list_projects",
+      "description": "List the user's active projects and lists with task counts."
+    },
+    {
+      "name": "list_tags",
+      "description": "List all hashtags / tags the user has defined."
+    },
+    {
+      "name": "list_tasks",
+      "description": "List tasks, leaving out those in archived projects and milestones."
+    },
+    {
+      "name": "list_workspaces",
+      "description": "List the user's workspaces (groups of projects) with project counts."
+    },
+    {
+      "name": "reorder_milestone",
+      "description": "Move a milestone to a new position within its project."
+    },
+    {
+      "name": "reorder_project",
+      "description": "Move a project to a new position in the project list."
+    },
+    {
+      "name": "reorder_subtask",
+      "description": "Move a subtask to a new place in its task's list."
+    },
+    {
+      "name": "reorder_task",
+      "description": "Move a task to a new position within its ordering group (tasks sharing the same parent, whether a project, a milestone, or the Inbox, and the same status)."
+    },
+    {
+      "name": "today_summary",
+      "description": "Tasks due today, overdue tasks, and tasks completed today."
+    },
+    {
+      "name": "unarchive_milestone",
+      "description": "Bring back an archived milestone, with its tasks."
+    },
+    {
+      "name": "unarchive_project",
+      "description": "Bring back an archived project, with its milestones and tasks."
+    },
+    {
+      "name": "update_milestone",
+      "description": "Update an existing milestone's name, status, active state, start date, or due date."
+    },
+    {
+      "name": "update_subtask",
+      "description": "Rename a subtask, check or uncheck it, or both."
+    },
+    {
+      "name": "update_task",
+      "description": "Update fields on an existing task."
+    }
+  ],
+  "keywords": [
+    "tasks",
+    "projects",
+    "milestones",
+    "planning",
+    "to-do"
+  ],
+  "privacy_policies": [
+    "https://getmilestones.app/privacy/"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ]
+  }
+}
