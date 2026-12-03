@@ -10,7 +10,12 @@
     "url": "https://getmilestones.app"
   },
   "homepage": "https://getmilestones.app",
-  "support": "https://getmilestones.app",
+  "documentation": "https://getmilestones.app/claude/",
+  "support": "https://getmilestones.app/claude/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xyassini/milestones-mcp"
+  },
   "icon": "icon.png",
   "server": {
     "type": "binary",
