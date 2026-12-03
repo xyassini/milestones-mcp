@@ -8,9 +8,10 @@ This folder is not part of the app and never ships inside it: the bundle is down
 
 - `Sources/MilestonesBridge`: the forwarding logic (`Bridge`), the HTTP client and the app launcher.
 - `Sources/milestones-mcp`: the command-line entry point.
+- `HelperApp/`: an Xcode project that builds the same sources as `milestones-mcp.app`, an app only so Xcode's Developer ID export can sign it (no window, no Dock icon; Claude runs its executable directly).
 - `Tests/MilestonesBridgeTests`: the bridge against a fake server.
 - `bundle/manifest.json`, `bundle/icon.png`: the MCPB manifest (v0.3) and its icon.
-- `scripts/pack.sh`: builds `dist/Milestones.mcpb`.
+- `scripts/pack.sh`: builds the bundle into `dist/`.
 - `scripts/refresh_tools.py`: rewrites the manifest's tool list from a running server.
 
 ## What the helper does
@@ -32,13 +33,13 @@ swift test
 scripts/pack.sh
 ```
 
-The default build is ad-hoc signed and runs only on the Mac that built it. To publish:
+That gives `dist/Milestones-local.mcpb`, ad-hoc signed, which runs only on the Mac that built it. To publish:
 
 ```bash
-SIGN_IDENTITY="Developer ID Application: …" NOTARY_PROFILE=milestones-notary scripts/pack.sh
+scripts/pack.sh --release
 ```
 
-`NOTARY_PROFILE` is a keychain profile saved with `xcrun notarytool store-credentials`. Bump `version` in `bundle/manifest.json` and in `Sources/milestones-mcp/main.swift` together (the pack script checks they match).
+It archives the helper app, has Xcode export it with the team's cloud-managed Developer ID (as the Setapp build is: Xcode signed in to team 2HZ9Q3F767, no Developer ID key on the Mac), notarizes it with the `APPLE_NOTARY_KEYCHAIN_PROFILE` notarytool profile (or `NOTARY_PROFILE`), staples the ticket and writes `dist/Milestones.mcpb`. The helper project has no Sentry upload phase, so archiving it is safe. Bump `version` in `bundle/manifest.json`, `MARKETING_VERSION` in the helper project and `version` in `Sources/milestones-mcp/main.swift` together (the pack script checks the manifest against the helper).
 
 When the app's tools change, refresh the manifest with the app open and the server on:
 

@@ -9,7 +9,11 @@
 //
 
 import Foundation
-import MilestonesBridge
+// The Xcode project behind the signed build compiles the bridge into the
+// same module, so the import is only for the Swift package.
+#if SWIFT_PACKAGE
+    import MilestonesBridge
+#endif
 
 let version = "1.0.0"
 

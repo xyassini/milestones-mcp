@@ -14,9 +14,9 @@
   "icon": "icon.png",
   "server": {
     "type": "binary",
-    "entry_point": "server/milestones-mcp",
+    "entry_point": "server/milestones-mcp.app/Contents/MacOS/milestones-mcp",
     "mcp_config": {
-      "command": "${__dirname}/server/milestones-mcp",
+      "command": "${__dirname}/server/milestones-mcp.app/Contents/MacOS/milestones-mcp",
       "args": [],
       "env": {
         "MILESTONES_MCP_TOKEN": "${user_config.token}",

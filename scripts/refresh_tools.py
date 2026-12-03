@@ -5,6 +5,8 @@ install matches the app. Needs the app open with the MCP server on and
 MILESTONES_MCP_TOKEN set.
 
     MILESTONES_MCP_TOKEN=... scripts/refresh_tools.py .build/out/Products/Release/milestones-mcp
+
+(Any build of the helper works: `swift build`, or the app inside a packed bundle.)
 """
 import json
 import pathlib
