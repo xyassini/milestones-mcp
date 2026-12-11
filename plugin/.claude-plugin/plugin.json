@@ -1,0 +1,36 @@
+{
+  "name": "milestones",
+  "displayName": "Milestones",
+  "version": "1.0.0",
+  "description": "Plan projects, review your week and sort your Inbox in Milestones, the project planner for Mac, iPhone, iPad and Apple Watch, through the MCP server in the Milestones Mac app.",
+  "author": {
+    "name": "Milestones",
+    "url": "https://getmilestones.app"
+  },
+  "homepage": "https://getmilestones.app/claude/",
+  "repository": "https://github.com/xyassini/milestones-mcp",
+  "privacyPolicyUrl": "https://getmilestones.app/privacy/",
+  "keywords": [
+    "milestones",
+    "projects",
+    "tasks",
+    "planning",
+    "productivity",
+    "mcp"
+  ],
+  "userConfig": {
+    "token": {
+      "type": "string",
+      "title": "Milestones token",
+      "description": "In Milestones on your Mac, open Settings > MCP Server, turn the server on and copy the token.",
+      "required": true,
+      "sensitive": true
+    },
+    "server_url": {
+      "type": "string",
+      "title": "Server address",
+      "description": "Where Milestones' MCP server listens. Change it only if Settings > MCP Server shows another port.",
+      "default": "http://127.0.0.1:7842/mcp"
+    }
+  }
+}

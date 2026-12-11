@@ -1,12 +1,26 @@
-# Milestones for Claude Desktop
+# Milestones for Claude
 
-The Claude Desktop extension for [Milestones](https://getmilestones.app), the project planner for Mac, iPhone, iPad and Apple Watch. It lets Claude read your projects, milestones and tasks and add or update them, through the MCP server built into the Milestones Mac app.
+Two ways to connect Claude to [Milestones](https://getmilestones.app), the project planner for Mac, iPhone, iPad and Apple Watch, through the MCP server built into the Milestones Mac app:
 
-**To install it, download `Milestones.mcpb` from [getmilestones.app/claude](https://getmilestones.app/claude/)** (or the [latest release](https://github.com/xyassini/milestones-mcp/releases/latest)), open it in Claude Desktop and paste the token from Milestones > Settings > MCP Server. It needs Milestones Pro on a Mac with the MCP server turned on.
+- **The plugin** for Claude Code and Cowork, in [`plugin/`](plugin/): the server plus skills to plan a project, review your week and sort your Inbox.
 
-This repository is the extension's source, published so you can see exactly what runs on your Mac.
+  ```
+  /plugin install milestones --marketplace xyassini/milestones-mcp
+  ```
 
-## How it works
+- **The extension** for Claude Desktop's chat, below.
+
+Both need Milestones Pro on a Mac with the server turned on in Milestones > Settings > MCP Server.
+
+## Milestones for Claude Desktop
+
+The extension lets Claude Desktop read your projects, milestones and tasks and add or update them.
+
+**To install it, download `Milestones.mcpb` from [getmilestones.app/claude](https://getmilestones.app/claude/)** (or the [latest release](https://github.com/xyassini/milestones-mcp/releases/latest)), open it in Claude Desktop and paste the token from Milestones > Settings > MCP Server.
+
+The extension's source is in this repository, published so you can see exactly what runs on your Mac.
+
+### How it works
 
 Claude Desktop starts local extensions as programs it talks to over stdin and stdout. Milestones' server speaks MCP over HTTP on `127.0.0.1` instead, so the extension holds a small helper, `milestones-mcp`, that passes messages between the two:
 
@@ -19,7 +33,7 @@ Claude Desktop starts local extensions as programs it talks to over stdin and st
 
 It talks to nothing but `127.0.0.1`, and your tasks never leave your Mac through it.
 
-## Layout
+### Layout
 
 - `Sources/MilestonesBridge`: the forwarding logic (`Bridge`), the HTTP client and the app launcher.
 - `Sources/milestones-mcp`: the command-line entry point.
@@ -29,7 +43,7 @@ It talks to nothing but `127.0.0.1`, and your tasks never leave your Mac through
 - `scripts/pack.sh`: builds the extension into `dist/`.
 - `scripts/refresh_tools.py`: rewrites the manifest's tool list from a running server.
 
-## Build and test
+### Build and test
 
 Needs Xcode 16 or newer on macOS 13 or newer.
 

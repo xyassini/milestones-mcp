@@ -1,0 +1,17 @@
+{
+  "name": "milestones",
+  "owner": {
+    "name": "Milestones",
+    "url": "https://getmilestones.app"
+  },
+  "metadata": {
+    "description": "The Milestones plugin for Claude Code and Cowork."
+  },
+  "plugins": [
+    {
+      "name": "milestones",
+      "source": "./plugin",
+      "description": "Plan projects, review your week and sort your Inbox in Milestones, through the MCP server in the Milestones Mac app."
+    }
+  ]
+}
