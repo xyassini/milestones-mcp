@@ -72,3 +72,7 @@ MILESTONES_MCP_TOKEN=… scripts/refresh_tools.py .build/out/Products/Release/mi
 ## Support
 
 help@getmilestones.app
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). The Milestones name and icon are not covered by it.

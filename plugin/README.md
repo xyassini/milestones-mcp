@@ -44,3 +44,7 @@ For Claude Desktop's chat, use the Milestones extension instead: https://getmile
 ## Support
 
 help@getmilestones.app
+
+## License
+
+Apache License 2.0, see [LICENSE](../LICENSE).

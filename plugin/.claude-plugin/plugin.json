@@ -9,6 +9,7 @@
   },
   "homepage": "https://getmilestones.app/claude/",
   "repository": "https://github.com/xyassini/milestones-mcp",
+  "license": "Apache-2.0",
   "privacyPolicyUrl": "https://getmilestones.app/privacy/",
   "keywords": [
     "milestones",
