@@ -9,7 +9,7 @@ The Inbox holds tasks that belong to no project or milestone. Suggest where each
 
 ## 1. Gather
 
-- `list_tasks` with no `project_id` or `milestone_id` returns every task; the Inbox tasks are the ones whose `projectId` and `milestoneId` are both empty. Leave out tasks that are done.
+- `list_tasks` with `status: "todo"`, then with `status: "inProgress"`, each with `limit: 1000`: the Inbox tasks are the ones whose `projectId` and `milestoneId` are both empty.
 - `list_projects`, and `list_milestones` for the projects that could fit, to know where tasks can go. Prefer a project's active milestone.
 - `list_tags` if tags would help.
 

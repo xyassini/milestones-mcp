@@ -10,7 +10,7 @@ Give the person a clear picture of their week and help them decide what to do ab
 ## 1. Gather
 
 - `today_summary`: overdue tasks, tasks due today, and tasks finished today.
-- `list_tasks` with `due_after` at the start of today and `due_before` a week later, `status` left out: what's coming this week. Leave out tasks already done.
+- `list_tasks` with `due_after` today and `due_before` a week later: what's coming this week. Leave out tasks already done, and the ones `today_summary` already listed.
 - `list_projects`, then `list_milestones` for each active project: milestones with a due date that has passed, or comes up within two weeks, and how far along their tasks are.
 - If they finished things this week, `list_tasks` with `status: "done"` shows them; mention a few as wins, briefly.
 

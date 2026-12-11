@@ -2,7 +2,7 @@
 
 Plan projects, review your week and sort your Inbox in [Milestones](https://getmilestones.app), the project planner for Mac, iPhone, iPad and Apple Watch. The plugin connects Claude Code and Cowork to the MCP server built into the Milestones Mac app and adds three skills that use it.
 
-It needs Milestones Pro on a Mac, with the server turned on in Milestones > Settings > MCP Server.
+It needs Milestones 2.3 or later with Pro on a Mac, and the server turned on in Milestones > Settings > MCP Server.
 
 ## Install
 
